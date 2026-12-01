@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/almma-ai/delegation-charter/main/schema/charter-assurance-0.schema.json",
+  "title": "Charter assurance opinion (format charter-assurance/0)",
+  "description": "A signed opinion by an independent assurer on one charter version (SPEC.md, 'Assurance opinions'). Kept apart from the charter, so it never changes the charter's hash. Signature: Ed25519 over the canonical JSON of every field except 'signature' (keys sorted, no spaces, UTF-8).",
+  "type": "object",
+  "required": [
+    "format",
+    "charter",
+    "assurer",
+    "independence",
+    "scope",
+    "criteria",
+    "conclusion",
+    "report_url",
+    "issued_at",
+    "valid_until",
+    "signature"
+  ],
+  "properties": {
+    "format": {
+      "const": "charter-assurance/0"
+    },
+    "charter": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^chr_[A-Za-z0-9_.-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spec": {
+          "type": "string",
+          "pattern": "^delegation-charter/"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "SHA-256 of the charter file exactly as examined."
+        }
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^(sha256|hmac-sha256):[0-9a-f]{64}$",
+      "description": "The binding examined, if the opinion covers it."
+    },
+    "assurer": {
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "public_key"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accreditations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "public_key": {
+          "type": "string",
+          "pattern": "^ed25519:[A-Za-z0-9+/=]+$"
+        }
+      }
+    },
+    "independence": {
+      "type": "object",
+      "required": [
+        "conditions_met",
+        "statement"
+      ],
+      "properties": {
+        "conditions_met": {
+          "const": true
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope": {
+      "enum": [
+        "design",
+        "operation"
+      ]
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "conclusion": {
+      "enum": [
+        "no_exceptions",
+        "exceptions_noted",
+        "adverse"
+      ]
+    },
+    "report_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^ed25519:[A-Za-z0-9+/=]+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "operation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "period"
+        ]
+      }
+    }
+  ]
+}

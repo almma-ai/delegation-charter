@@ -1,5 +1,5 @@
 {
-  "spec": "delegation-charter/0.1.2",
+  "spec": "delegation-charter/0.1.3",
   "id": "chr_estimate_intake",
   "version": 3,
   "name": "Estimate intake",
@@ -12,6 +12,14 @@
     "type": "approved",
     "by": "user:franchise-owner",
     "date": "2026-09-12"
+  },
+  "binding": {
+    "agent_ref": "librechat:agent_estimate_intake",
+    "method": "agent-config/1",
+    "fingerprint": "sha256:4c71851fb26638d14d506bbd878e0c1586858f245afac04b40cd2be19729eed2",
+    "attested_by": "platform",
+    "attester": "https://chat.movers.example",
+    "computed_at": "2026-09-12T14:05:00Z"
   },
   "owner": {
     "identity": "user:ops-manager"
