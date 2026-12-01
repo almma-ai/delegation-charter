@@ -130,7 +130,7 @@ A fingerprint computed with method `agent-config/1` is the SHA-256 of the canoni
 | `knowledge` | The SHA-256 of each file attached to the agent, as `sha256:<hex>`, sorted. |
 | `settings` | Any other stored setting that changes the agent's behavior (temperature, sharing, recursion limits), as an object. Empty object if none. |
 
-Canonical JSON here means keys sorted, no insignificant whitespace, UTF-8 without escaping non-ASCII characters: the same form the signed attestations of related tools use. A platform MAY add keys to `settings` but MUST NOT leave out any of the five keys.
+Canonical JSON here means keys sorted at every level, no insignificant whitespace, UTF-8 without escaping non-ASCII characters, and numbers written as ECMAScript writes them, as in [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785): `1.0` is written `1`. Implementations in other languages must convert numbers to that form before hashing, or two correct implementations will disagree. A platform MAY add keys to `settings` but MUST NOT leave out any of the five keys.
 
 The fingerprint MUST be computed from the configuration as the platform stores it. It MUST NOT be computed from what the agent or its model says about itself: a model can misreport its own instructions and can be manipulated into doing so.
 

@@ -13,8 +13,23 @@ import sys
 KEYS = ("instructions", "model", "tools", "knowledge", "settings")
 
 
+def _ecma_numbers(obj):
+    """Write numbers as ECMAScript does (RFC 8785): an integral float such as 1.0 becomes 1."""
+    if isinstance(obj, bool) or obj is None:
+        return obj
+    if isinstance(obj, float):
+        if obj != obj or obj in (float("inf"), float("-inf")):
+            raise ValueError("NaN and infinity have no JSON form")
+        return int(obj) if obj.is_integer() and abs(obj) < 2**53 else obj
+    if isinstance(obj, dict):
+        return {k: _ecma_numbers(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_ecma_numbers(v) for v in obj]
+    return obj
+
+
 def canonical(obj) -> bytes:
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(_ecma_numbers(obj), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
 def fingerprint(config: dict) -> str:
