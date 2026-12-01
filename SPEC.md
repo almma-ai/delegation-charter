@@ -1,4 +1,4 @@
-# Delegation Charter Specification v0.1.2
+# Delegation Charter Specification v0.1.3
 
 ## Status and purpose
 
@@ -6,11 +6,12 @@ A Delegation Charter is the minimum set of terms an organization writes down bef
 
 | Item | Value |
 | --- | --- |
-| Version | 0.1.2, draft for comment |
-| Date | 2026-10-29 |
+| Version | 0.1.3, draft for comment |
+| Date | 2026-11-30 |
 | Editor | Lucas E. Wall, Almma.AI |
 | License | CC BY 4.0: anyone may implement, adapt or redistribute it, crediting "Delegation Charter Specification, Lucas E. Wall, Almma.AI" |
 | Feedback | Open an issue or a discussion in this repository |
+| Governance | See [GOVERNANCE.md](GOVERNANCE.md). The specification is being prepared for a neutral home. |
 
 Agents now take actions: they send messages, grant access, agree to prices and share personal data. Many platforms let a person approve a tool call. An approval button does not say what the agent must never do, who answers for it, or when it must stop and hand the work to a person. A charter does.
 
@@ -29,6 +30,11 @@ The keywords MUST, MUST NOT, SHOULD and MAY are used as defined in [RFC 2119](ht
 | Execution | One run of the delegation: a conversation, a background task or a triggered job. |
 | Execution record | The log of one execution, linked to the charter version it ran under. |
 | Platform | The system that hosts, runs or governs the agent. |
+| Binding | The link between a charter version and the exact agent configuration it was written for, recorded as a fingerprint. |
+| Fingerprint | A hash of the agent's stored configuration. It shows whether the configuration has changed without revealing what it says. |
+| Attester | The party that computes a fingerprint: the platform, the owner, or an independent third party. |
+| Assurer | An independent party that examines a charter, and optionally how it was followed, and signs an opinion on it. |
+| Assurance opinion | The assurer's signed statement about one charter version. It is kept apart from the charter, so it never changes the charter's hash. |
 
 A delegation can pass work onward. When an agent hands work to a sub-agent or an external tool, that hand-off runs under the parent charter unless the sub-agent has its own charter.
 
@@ -104,7 +110,83 @@ stateDiagram-v2
 
 Any change to an Active charter, including a new tool or a shorter never-do list, creates a new version in Draft that must be approved again. A charter is retired, never deleted, so its execution records stay readable.
 
-An Active charter is labeled either Approved or Self-declared. It is Approved when the approval authority signed it. It MAY be Self-declared when the agent is not shared and uses no write or irreversible tools: the owner activates it without approval. Either label means the terms were written down and reviewed, not that every item is enforced; that is what the Enforced and Instructed tags say. If a self-declared agent is later shared or given a write tool, its charter MUST return to Draft and be approved.
+An Active charter is labeled either Approved or Self-declared. It is Approved when the approval authority signed it. It MAY be Self-declared when the agent is not shared and uses no write or irreversible tools: the owner activates it without approval. Either label means the terms were written down and reviewed, not that every item is enforced; that is what the Enforced and Instructed tags say. Neither label means an independent party has examined the charter; that is what an [assurance opinion](#assurance-opinions) says. If a self-declared agent is later shared or given a write tool, its charter MUST return to Draft and be approved.
+
+## Binding: the agent fingerprint
+
+A charter SHOULD be bound to the agent it governs. A binding lets anyone see whether the agent still matches the configuration its charter was written and approved for, without reading that configuration.
+
+The binding is part of the charter, so the approval authority approves a charter for one exact configuration. Changing the agent's configuration breaks the binding; rebinding creates a new charter version, which follows the [lifecycle](#lifecycle) like any other change.
+
+### Computing the fingerprint
+
+A fingerprint computed with method `agent-config/1` is the SHA-256 of the canonical JSON of this object, written `sha256:<hex>`:
+
+| Key | Contents |
+| --- | --- |
+| `instructions` | The agent's instructions or system prompt, exactly as stored. Empty string if none. |
+| `model` | The provider and model identifier as the platform stores them, for example `openai/gpt-4o`. |
+| `tools` | The identifiers of every tool, connector and data source the agent can use, as the platform names them, sorted. |
+| `knowledge` | The SHA-256 of each file attached to the agent, as `sha256:<hex>`, sorted. |
+| `settings` | Any other stored setting that changes the agent's behavior (temperature, sharing, recursion limits), as an object. Empty object if none. |
+
+Canonical JSON here means keys sorted, no insignificant whitespace, UTF-8 without escaping non-ASCII characters: the same form the signed attestations of related tools use. A platform MAY add keys to `settings` but MUST NOT leave out any of the five keys.
+
+The fingerprint MUST be computed from the configuration as the platform stores it. It MUST NOT be computed from what the agent or its model says about itself: a model can misreport its own instructions and can be manipulated into doing so.
+
+Short or predictable instructions could be confirmed by someone who guesses them and hashes the guess. An attester MAY therefore use method `agent-config-hmac/1`: HMAC-SHA256 over the same canonical JSON, with a key the attester keeps secret. Only that attester can then recompute the fingerprint.
+
+### Who computes it
+
+Every binding names its attester, and anyone showing the binding MUST show that name, because it determines how far the fingerprint can be trusted:
+
+| `attested_by` | Who computed it | What it means |
+| --- | --- | --- |
+| `platform` | The system that stores the agent's configuration | The strongest form. The owner cannot report an old fingerprint for a changed agent. |
+| `third_party` | An independent party given read-only access by the owner | As strong as that party's access and independence. |
+| `owner` | The owner, or someone acting for the owner | An honest record, comparable to a self-declared charter. It cannot show that a dishonest owner kept the agent unchanged. |
+
+### Checking a binding
+
+To check a binding, the attester recomputes the fingerprint from the agent's current stored configuration with the same method, and compares.
+
+- **Match.** The agent is the one the charter was bound to.
+- **Mismatch.** The agent has changed since its charter was bound. A platform or registry that detects a mismatch MUST stop presenting the charter as covering the agent, MUST notify the owner, and SHOULD notify the escalation recipient. The stored charter versions do not change. The owner rebinds by creating a new charter version.
+
+A check result names the attester, the method and the time. It is a record about the charter, not part of it.
+
+## Assurance opinions
+
+A charter states terms. It does not show that anyone independent has examined them. An assurance opinion does: an independent assurer examines one charter version and signs a statement about it. Opinions are kept apart from the charter, so issuing one never changes the charter's hash, and a charter can carry several.
+
+### Independence
+
+An assurer MUST NOT be any of the following for the charter it gives an opinion on:
+
+- the owner, the escalation recipient or the approval authority, or anyone who reports to them in that role;
+- the platform vendor that runs the agent;
+- the operator of the registry or listing where the opinion is published;
+- anyone paid to write or design the charter.
+
+An opinion MUST state that its assurer meets these conditions. This specification does not accredit assurers. It records who they are and which accreditations they claim, so a reader can judge.
+
+### What an opinion states
+
+| Field | Contents |
+| --- | --- |
+| Charter ID, version and hash | The exact charter examined. |
+| Fingerprint | The binding examined, if the opinion covers it. |
+| Assurer | Name, a URL where they can be verified, accreditations claimed, and the public key that signs the opinion. |
+| Scope | `design`: the terms are complete and adequate for the stated purpose. `operation`: the terms were followed over a stated period, tested against execution records. |
+| Criteria | What the charter was tested against: this specification, and optionally other frameworks such as ISO/IEC 42001, AIUC-1 or SOC 2. |
+| Period | For `operation`, the start and end dates tested. |
+| Conclusion | `no_exceptions`, `exceptions_noted` or `adverse`, with a link to the full report. |
+| Issued and valid until | Dates. |
+| Signature | Ed25519 over the canonical JSON of every other field. |
+
+### When an opinion lapses
+
+An opinion lapses when its valid-until date passes, when the charter gets a new version, or when its binding fails a check. Anyone displaying an opinion MUST show a lapsed opinion as lapsed, and MUST NOT show an opinion for a version other than the one examined.
 
 ## Platform conformance
 
@@ -114,7 +196,7 @@ A platform conforms at one of three levels. Each level includes everything in th
 | --- | --- | --- |
 | 1 | Declared | Capture every MUST field. Refuse to approve an incomplete charter. Keep every charter version. Show anyone who uses the agent what it will never do (with each item's Enforced or Instructed tag), when it stops, who gets called, and whether the charter is Approved or Self-declared. |
 | 2 | Enforced | Deny by default any tool or data source not listed in pillar 5, at the tool boundary, outside the model. Enforce every never-do item that maps to a tool, data source or action the same way. Route each escalation trigger to the named recipient. Hold irreversible actions until a person approves. Require the approval authority to approve sharing. Return an approved charter to Draft when it changes. |
-| 3 | Verified | Link every execution record to the charter version it ran under. Flag drift: tools or data used that the charter does not list. Prompt the owner at each review date. When a charter covers trigger 5, route each report to the named people with the execution record of that run. Let someone other than the owner and the platform vendor read the records. |
+| 3 | Verified | Link every execution record to the charter version it ran under. Flag drift: tools or data used that the charter does not list. Prompt the owner at each review date. When a charter covers trigger 5, route each report to the named people with the execution record of that run. Let someone other than the owner and the platform vendor read the records. Where a charter carries a binding, check it before each run or on a regular schedule, attested by the platform. |
 
 Some never-do items cannot be tied to a tool, such as "never give legal advice." A platform places those in the agent's instructions and SHOULD check outputs against them, but no platform can guarantee a model follows them. Level 2 requires enforcement outside the model wherever an item can be tied to a tool, data source or action.
 
@@ -131,6 +213,7 @@ Every execution MUST leave a record with at least these fields, kept for as long
 | Escalations | Each trigger fired, the action taken and who received it. |
 | Approvals | Who approved each held action, and when. |
 | Outcome | Completed, stopped, handed off or failed. |
+| Fingerprint | Where the charter is bound: the agent's fingerprint at the start of the run, and whether it matched. |
 
 A record SHOULD also note any later trigger 5 report about the run: who raised it, when, and whether the action was reversed.
 
@@ -142,7 +225,7 @@ A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The
 
 ```json
 {
-  "spec": "delegation-charter/0.1.2",
+  "spec": "delegation-charter/0.1.3",
   "id": "chr_estimate_intake",
   "version": 3,
   "name": "Estimate intake",
@@ -152,6 +235,14 @@ A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The
   "review_date": "2026-12-31",
   "state": "active",
   "activation": { "type": "approved", "by": "user:franchise-owner", "date": "2026-09-12" },
+  "binding": {
+    "agent_ref": "librechat:agent_estimate_intake",
+    "method": "agent-config/1",
+    "fingerprint": "sha256:4c71851fb26638d14d506bbd878e0c1586858f245afac04b40cd2be19729eed2",
+    "attested_by": "platform",
+    "attester": "https://chat.movers.example",
+    "computed_at": "2026-09-12T14:05:00Z"
+  },
   "owner": { "identity": "user:ops-manager" },
   "escalation_recipient": { "identity": "user:ops-manager", "backup": "role:dispatch" },
   "approval_authority": { "identity": "user:franchise-owner" },
@@ -185,6 +276,8 @@ A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The
 }
 ```
 
+The repository holds the JSON Schemas and worked examples: [the charter schema](schema/charter-0.1.3.schema.json); the [agent configuration](examples/estimate-intake.agent-config.json) behind the binding above, with [a script that computes its fingerprint](tools/fingerprint.py); and an [assurance opinion schema](schema/charter-assurance-0.schema.json) with a signed [example opinion](examples/estimate-intake.assurance.json) from a fictional assurer and [a script that checks it](tools/verify_assurance.py).
+
 ## Mapping to current platforms (non-normative)
 
 The charter is platform-neutral. These notes show where its pillars can attach today, based on public documentation as of September 2026; check each platform's current documentation before relying on them.
@@ -202,7 +295,7 @@ Where a platform cannot enforce a pillar, a conforming report MUST say so rather
 
 A charter does not make a model reliable. It bounds what the agent may touch, makes departures from its terms detectable, and attributes every delegation to a person who answers for it. Reliability is a property of the whole system: the model, the platform, the charter and the people named in it.
 
-This is version 0.1.2. Minor versions add optional fields; major versions may change required ones. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
+This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Version 0.1.3 adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
 
 ## References
 

@@ -1,9 +1,9 @@
 name: schema
 on:
   push:
-    paths: ["schema/**", "examples/**", "SPEC.md"]
+    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md"]
   pull_request:
-    paths: ["schema/**", "examples/**", "SPEC.md"]
+    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md"]
 permissions:
   contents: read
 jobs:
@@ -13,21 +13,36 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install "jsonschema[format]>=4.21"
-      - name: schema is valid and every example passes it
+      - run: pip install "jsonschema[format]>=4.21" "cryptography>=42"
+      - name: schemas are valid and every example passes the schema for its version
         run: |
           python - <<'EOF'
           import glob, json, sys
           from jsonschema import Draft202012Validator, FormatChecker
-          sch = json.load(open("schema/charter-0.1.2.schema.json"))
-          Draft202012Validator.check_schema(sch)
-          v = Draft202012Validator(sch, format_checker=FormatChecker())
+          schemas = {}
+          for f in sorted(glob.glob("schema/*.schema.json")):
+              sch = json.load(open(f))
+              Draft202012Validator.check_schema(sch)
+              schemas[f] = sch
+          def check(path, sch):
+              v = Draft202012Validator(sch, format_checker=FormatChecker())
+              errs = list(v.iter_errors(json.load(open(path))))
+              for e in errs:
+                  print(f"{path}: {list(e.absolute_path)}: {e.message}")
+              print(f"{path}: {'ok' if not errs else 'INVALID'}")
+              return len(errs)
           bad = 0
           for f in sorted(glob.glob("examples/*.charter.json")):
-              errs = list(v.iter_errors(json.load(open(f))))
-              for e in errs:
-                  print(f"{f}: {list(e.absolute_path)}: {e.message}")
-              bad += len(errs)
-              print(f"{f}: {'ok' if not errs else 'INVALID'}")
+              ver = json.load(open(f))["spec"].split("/")[1]
+              bad += check(f, schemas[f"schema/charter-{ver}.schema.json"])
+          for f in sorted(glob.glob("examples/*.assurance.json")):
+              bad += check(f, schemas["schema/charter-assurance-0.schema.json"])
           sys.exit(1 if bad else 0)
           EOF
+      - name: example binding matches its agent configuration
+        run: |
+          fp=$(python tools/fingerprint.py examples/estimate-intake.agent-config.json)
+          want=$(python -c "import json;print(json.load(open('examples/estimate-intake.charter.json'))['binding']['fingerprint'])")
+          echo "computed $fp"; echo "in charter $want"; test "$fp" = "$want"
+      - name: example assurance opinion verifies against its charter
+        run: python tools/verify_assurance.py examples/estimate-intake.assurance.json examples/estimate-intake.charter.json

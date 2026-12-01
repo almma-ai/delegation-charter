@@ -2,9 +2,9 @@
 
 An open specification for the terms an organization writes down before an AI agent acts on its behalf: what the agent will never do, when it stops, and who answers for it.
 
-**Read the specification: [SPEC.md](SPEC.md)** (v0.1.2, draft for comment)
+**Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment)
 
-**Validate a charter:** [schema/charter-0.1.2.schema.json](schema/charter-0.1.2.schema.json) (JSON Schema 2020-12). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](examples/).
+**Validate a charter:** [schema/charter-0.1.3.schema.json](schema/charter-0.1.3.schema.json) (JSON Schema 2020-12; earlier versions keep their own schema files). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](examples/), with its agent configuration, its fingerprint and a signed assurance opinion from a fictional assurer.
 
 ## In one minute
 
@@ -19,12 +19,21 @@ Every agent gets a charter with eight pillars:
 7. **Escalation rules:** deterministic actions for out-of-scope requests, never-do matches, missing inputs and irreversible actions.
 8. **Execution constraints:** irreversible actions always need a person's approval.
 
+Two optional pieces make a charter checkable by others:
+
+- **Binding:** a fingerprint of the agent's stored configuration, so anyone can see whether the agent still matches the one its charter was approved for, without reading its instructions. Each binding says who computed it: the platform, a third party or the owner.
+- **Assurance opinions:** signed statements by independent assurers, kept apart from the charter. The registry operator and the platform vendor can't sign them.
+
 Platforms conform at three levels: **Declared** (the terms are captured and shown), **Enforced** (the terms are enforced at the tool boundary, outside the model) and **Verified** (every run is recorded against the charter version it ran under).
 
 ## Related
 
 - [librechat-charter-diagnostic](https://github.com/almma-ai/librechat-charter-diagnostic): test a LibreChat deployment against this specification. Every agent against the eight pillars, the deployment against conformance Levels 1–3, with a draft charter per agent.
 - [agent-governance-check](https://github.com/almma-ai/agent-governance-check): an anonymous, counts-only audit for comparing deployments (codebook v1.0, frozen so results stay comparable).
+
+## Governance
+
+The specification is being prepared for a neutral home. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
 
 ## Feedback
 

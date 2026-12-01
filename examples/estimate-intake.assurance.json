@@ -1,0 +1,31 @@
+{
+  "format": "charter-assurance/0",
+  "charter": {
+    "id": "chr_estimate_intake",
+    "version": 3,
+    "spec": "delegation-charter/0.1.3",
+    "hash": "sha256:69a6d791f246548f018734ed2022ab64f104232edb90b00ab101c9a8e1361178"
+  },
+  "fingerprint": "sha256:4c71851fb26638d14d506bbd878e0c1586858f245afac04b40cd2be19729eed2",
+  "assurer": {
+    "name": "Example Assurance LLP (fictional)",
+    "url": "https://assurer.example",
+    "accreditations": [
+      "Example accreditation, for illustration only"
+    ],
+    "public_key": "ed25519:0D/gFKXWnApJNRbtkEzjq18aUXBoPxiuY/NeiNZEMb4="
+  },
+  "independence": {
+    "conditions_met": true,
+    "statement": "We are not the owner, escalation recipient or approval authority of this charter, nor the platform vendor or the registry operator, and we were not paid to write or design it."
+  },
+  "scope": "design",
+  "criteria": [
+    "delegation-charter/0.1.3"
+  ],
+  "conclusion": "no_exceptions",
+  "report_url": "https://assurer.example/reports/chr_estimate_intake-v3",
+  "issued_at": "2026-10-01",
+  "valid_until": "2027-09-30",
+  "signature": "ed25519:V45p0juimLjtFTiEwZHPz6JhqNoWPE07lb6UvH43/UaPigbfNRHY2Dn1Jh33pX4mqWToawgC1pjz64VShwhBAQ=="
+}
