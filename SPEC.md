@@ -46,7 +46,7 @@ A charter has a header and eight pillars. A charter with any MUST field empty is
 
 | Field | Requirement |
 | --- | --- |
-| Charter ID and version | MUST. Every change creates a new version; old versions are kept. |
+| Charter ID and version | MUST. Every change creates a new version; old versions are kept. A registry that holds charters from more than one organization SHOULD issue IDs that are unique across all of them. |
 | Name and one-line description | MUST. |
 | Purpose | MUST. The business goal the delegation serves, in one or two sentences. |
 | Success measure | SHOULD. How the owner will judge whether the goal is met, and when. |
@@ -295,7 +295,7 @@ Where a platform cannot enforce a pillar, a conforming report MUST say so rather
 
 A charter does not make a model reliable. It bounds what the agent may touch, makes departures from its terms detectable, and attributes every delegation to a person who answers for it. Reliability is a property of the whole system: the model, the platform, the charter and the people named in it.
 
-This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Version 0.1.3 adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
+This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Version 0.1.3 asks registries to issue IDs unique across organizations, and adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
 
 ## References
 
