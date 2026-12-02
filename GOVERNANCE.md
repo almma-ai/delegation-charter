@@ -5,7 +5,7 @@ The Delegation Charter Specification is written to become a neutral standard. Th
 ## Today
 
 - **Editor:** Lucas E. Wall (Almma.AI) edits the specification and merges changes.
-- **Changes:** anyone may propose a change as an issue or a pull request. A change that adds or alters a MUST stays open for comment for at least 14 days before it is merged, and the version notes in SPEC.md credit the people whose feedback shaped it.
+- **Changes:** anyone may propose a change as an issue or a pull request. A change that adds or alters a MUST stays open for comment for at least 14 days before it is merged. The wait does not apply to a MUST that sits inside a new optional feature, because it binds only those who choose to use that feature. The version notes in SPEC.md credit the people whose feedback shaped it.
 - **Versions:** minor versions add optional fields; major versions may change required ones. Every published version keeps its own JSON Schema file, so a stored charter never stops validating.
 - **License:** the specification is CC BY 4.0. Contributions are accepted under the same license, with a `Signed-off-by` line on each commit ([Developer Certificate of Origin](https://developercertificate.org/)).
 
