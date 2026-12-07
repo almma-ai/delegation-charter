@@ -41,8 +41,8 @@ Open an [issue](../../issues) to propose a change, or a [discussion](../../discu
 
 ## License and credit
 
-The specification is licensed under [CC BY 4.0](LICENSE). Use it, adapt it and build on it, including commercially. Please credit:
+The specification, schemas, examples and tools are licensed under the [Apache License 2.0](LICENSE), which includes a patent grant from every contributor. Use it, adapt it and build on it, including commercially. Please keep the [NOTICE](NOTICE) and credit:
 
 > Delegation Charter Specification, Lucas E. Wall, Almma.AI
 
-Code in related repositories, such as reference plugins, is licensed under MIT.
+Versions 0.1 to 0.1.3 were first published under CC BY 4.0. Code in related repositories, such as reference plugins, is licensed under MIT.

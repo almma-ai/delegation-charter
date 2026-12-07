@@ -9,7 +9,7 @@ A Delegation Charter is the minimum set of terms an organization writes down bef
 | Version | 0.1.3, draft for comment |
 | Date | 2026-11-30 |
 | Editor | Lucas E. Wall, Almma.AI |
-| License | CC BY 4.0: anyone may implement, adapt or redistribute it, crediting "Delegation Charter Specification, Lucas E. Wall, Almma.AI" |
+| License | Apache License 2.0: anyone may implement, adapt or redistribute it, including commercially. Includes a patent grant from every contributor. |
 | Feedback | Open an issue or a discussion in this repository |
 | Governance | See [GOVERNANCE.md](GOVERNANCE.md). The specification is being prepared for a neutral home. |
 
@@ -311,4 +311,4 @@ The specification draws on the editor's working papers on AI delegation, all ava
 
 ## License
 
-This specification is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). You may share and adapt it for any purpose, including commercially, provided you credit "Delegation Charter Specification, Lucas E. Wall, Almma.AI" and indicate if changes were made.
+This specification, its schemas, examples and tools are licensed under the [Apache License, Version 2.0](LICENSE). You may use, adapt and redistribute them for any purpose, including commercially. Each contributor grants a license to any of their patents that the contribution necessarily infringes. Keep the [NOTICE](NOTICE) file, which credits "Delegation Charter Specification, Lucas E. Wall, Almma.AI", when you redistribute. Versions 0.1 to 0.1.3 were first published under CC BY 4.0 and remain available under it.
