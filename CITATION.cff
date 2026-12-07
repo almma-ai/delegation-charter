@@ -3,7 +3,7 @@ message: "If you use or adapt this specification, please cite it as below."
 title: "Delegation Charter Specification"
 version: "0.1.3"
 date-released: "2026-11-30"
-license: CC-BY-4.0
+license: Apache-2.0
 type: dataset
 authors:
   - family-names: Wall
