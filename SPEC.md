@@ -10,6 +10,7 @@ A Delegation Charter is the minimum set of terms an organization writes down bef
 | Date | 2026-11-30 |
 | Editor | Lucas E. Wall, Almma.AI |
 | License | CC BY 4.0: anyone may implement, adapt or redistribute it, crediting "Delegation Charter Specification, Lucas E. Wall, Almma.AI" |
+| Website | [delegationcharter.org](https://delegationcharter.org) |
 | Feedback | Open an issue or a discussion in this repository |
 | Governance | See [GOVERNANCE.md](GOVERNANCE.md). The specification is being prepared for a neutral home. |
 

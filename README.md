@@ -2,7 +2,7 @@
 
 An open specification for the terms an organization writes down before an AI agent acts on its behalf: what the agent will never do, when it stops, and who answers for it.
 
-**Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment)
+**Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment) · Website: [delegationcharter.org](https://delegationcharter.org)
 
 **Validate a charter:** [schema/charter-0.1.3.schema.json](schema/charter-0.1.3.schema.json) (JSON Schema 2020-12; earlier versions keep their own schema files). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](examples/), with its agent configuration, its fingerprint and a signed assurance opinion from a fictional assurer.
 
