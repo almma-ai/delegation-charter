@@ -10,6 +10,7 @@ A Delegation Charter is the minimum set of terms an organization writes down bef
 | Date | 2026-11-30 |
 | Editor | Lucas E. Wall, Almma.AI |
 | License | CC BY 4.0: anyone may implement, adapt or redistribute it, crediting "Delegation Charter Specification, Lucas E. Wall, Almma.AI" |
+| Website | [delegationcharter.org](https://delegationcharter.org) |
 | Feedback | Open an issue or a discussion in this repository |
 | Governance | See [GOVERNANCE.md](GOVERNANCE.md). The specification is being prepared for a neutral home. |
 
@@ -278,6 +279,70 @@ A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The
 
 The repository holds the JSON Schemas and worked examples: [the charter schema](schema/charter-0.1.3.schema.json); the [agent configuration](examples/estimate-intake.agent-config.json) behind the binding above, with [a script that computes its fingerprint](tools/fingerprint.py); and an [assurance opinion schema](schema/charter-assurance-0.schema.json) with a signed [example opinion](examples/estimate-intake.assurance.json) from a fictional assurer and [a script that checks it](tools/verify_assurance.py).
 
+## Discovery: DELEGATION.md
+
+*Proposed for v0.1.4, open for comment. This is an optional feature: it changes nothing in the charter JSON, and a charter that is never listed in a DELEGATION.md stays conforming.*
+
+Software that runs or inspects an agent needs to find its charter without asking anyone and without depending on one registry. A DELEGATION.md file does that, the way coding agents find AGENTS.md: it sits beside the agent's configuration and points to the charter.
+
+### The file
+
+A DELEGATION.md file is a UTF-8 Markdown file named exactly `DELEGATION.md`. It MUST begin with YAML front matter between two lines of `---`, which MUST validate against [schema/delegation-md-1.schema.json](schema/delegation-md-1.schema.json):
+
+```yaml
+---
+delegation: 1
+charters:
+  - agent: "librechat:agent_estimate_intake"
+    id: chr_estimate_intake
+    version: 3
+    charter: estimate-intake.charter.json
+    hash: "sha256:69a6d791f246548f018734ed2022ab64f104232edb90b00ab101c9a8e1361178"
+---
+```
+
+| Key | Requirement |
+| --- | --- |
+| `delegation` | MUST be `1`, the version of this file format. |
+| `charters` | MUST list at least one charter. |
+| `agent` | The agent the charter governs, in the form of `binding.agent_ref`. MUST be given when the file lists more than one charter. Where the charter carries a binding, MUST equal its `agent_ref`. |
+| `id`, `version` | MUST equal the charter's own ID and version. |
+| `charter` | Path to the charter JSON, relative to the file, with forward slashes. MUST NOT leave the repository. |
+| `url` | Where a registry serves the same charter version. Any registry MAY fill it; none is privileged. |
+| `hash` | `sha256:` and the hex SHA-256 of the exact bytes of the charter file, the same value an [assurance opinion](#assurance-opinions) records. MUST be given with `charter`; SHOULD be given with `url`. |
+
+Each entry MUST give `charter`, `url` or both. When both are given they MUST be the same bytes.
+
+After the front matter, the file SHOULD summarize each charter in plain language for people: what the agent does, what it never does with each item's Enforced or Instructed tag, when it stops and who answers for it. The summary is not normative. The charter JSON governs, and software MUST NOT read terms from the summary.
+
+### Where it goes
+
+A DELEGATION.md file SHOULD sit in the directory that holds the agent's configuration. A repository with several agents MAY use one file per agent directory, or one file at a higher level that lists each agent.
+
+A reader looks for DELEGATION.md in the agent's directory and then in each parent directory, up to the repository root. The nearest file that lists the agent applies.
+
+### What a reader checks
+
+Before presenting a charter as covering an agent, a reader MUST check that:
+
+1. the front matter validates against the schema;
+2. the charter file, or the bytes fetched from `url`, hash to `hash` when it is given;
+3. the charter validates against the schema of its own `spec` version;
+4. `id` and `version` match the charter;
+5. where the charter carries a binding, `agent` matches its `agent_ref`.
+
+If any check fails, the reader MUST NOT present the charter as covering the agent, and SHOULD say which check failed. A reader that does not fetch URLs MUST report a URL-only entry as found but unchecked. These checks show that the file points to a valid charter; they do not show that the agent still matches it. That is what a [binding check](#checking-a-binding) does.
+
+[tools/find_charter.py](tools/find_charter.py) is a reference reader, and [examples/DELEGATION.md](examples/DELEGATION.md) is the file for the example above.
+
+### Privacy
+
+A DELEGATION.md file in a public repository makes its charter public. Owners SHOULD use roles or platform identities in the charter rather than personal email addresses, and SHOULD keep a charter in a registry with access control, listed by `url` only, when its terms must not be public.
+
+### Relation to AGENTS.md
+
+AGENTS.md tells a coding agent how to work in a repository. DELEGATION.md records what an organization has delegated to an agent and who answers for it. They do not overlap, and a repository can have both. An AGENTS.md file MAY point to DELEGATION.md.
+
 ## Mapping to current platforms (non-normative)
 
 The charter is platform-neutral. These notes show where its pillars can attach today, based on public documentation as of September 2026; check each platform's current documentation before relying on them.
@@ -295,7 +360,7 @@ Where a platform cannot enforce a pillar, a conforming report MUST say so rather
 
 A charter does not make a model reliable. It bounds what the agent may touch, makes departures from its terms detectable, and attributes every delegation to a person who answers for it. Reliability is a property of the whole system: the model, the platform, the charter and the people named in it.
 
-This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Version 0.1.3 asks registries to issue IDs unique across organizations, and adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
+This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Proposed for 0.1.4: [Discovery: DELEGATION.md](#discovery-delegationmd), a file beside the agent's configuration that points to its charter, so software can find a charter without depending on a registry. Version 0.1.3 asks registries to issue IDs unique across organizations, and adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
 
 ## References
 

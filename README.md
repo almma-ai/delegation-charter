@@ -2,7 +2,7 @@
 
 An open specification for the terms an organization writes down before an AI agent acts on its behalf: what the agent will never do, when it stops, and who answers for it.
 
-**Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment)
+**Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment) · Website: [delegationcharter.org](https://delegationcharter.org)
 
 **Validate a charter:** [schema/charter-0.1.3.schema.json](schema/charter-0.1.3.schema.json) (JSON Schema 2020-12; earlier versions keep their own schema files). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](examples/), with its agent configuration, its fingerprint and a signed assurance opinion from a fictional assurer.
 
@@ -24,6 +24,8 @@ Two optional pieces make a charter checkable by others:
 - **Binding:** a fingerprint of the agent's stored configuration, so anyone can see whether the agent still matches the one its charter was approved for, without reading its instructions. Each binding says who computed it: the platform, a third party or the owner.
 - **Assurance opinions:** signed statements by independent assurers, kept apart from the charter. The registry operator and the platform vendor can't sign them.
 
+**Finding a charter:** put a [DELEGATION.md](examples/DELEGATION.md) file beside the agent's configuration. It points to the charter JSON with its hash and summarizes it for people, so any software can find and check a charter without depending on a registry, the way coding agents find AGENTS.md (proposed for v0.1.4; [reference reader](tools/find_charter.py)).
+
 Platforms conform at three levels: **Declared** (the terms are captured and shown), **Enforced** (the terms are enforced at the tool boundary, outside the model) and **Verified** (every run is recorded against the charter version it ran under).
 
 ## Related
@@ -33,7 +35,7 @@ Platforms conform at three levels: **Declared** (the terms are captured and show
 
 ## Governance
 
-The specification is being prepared for a neutral home. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
+The specification is being prepared for a neutral home. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then, [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change, [MAINTAINERS.md](MAINTAINERS.md) for who maintains it, [ROADMAP.md](ROADMAP.md) for what comes next and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Feedback
 
