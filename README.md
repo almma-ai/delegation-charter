@@ -4,7 +4,7 @@ An open specification for the terms an organization writes down before an AI age
 
 **Read the specification: [SPEC.md](SPEC.md)** (v0.1.3, draft for comment)
 
-**Validate a charter:** [schema/charter-0.1.3.schema.json](schema/charter-0.1.3.schema.json) (JSON Schema 2020-12; earlier versions keep their own schema files). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](examples/), with its agent configuration, its fingerprint and a signed assurance opinion from a fictional assurer.
+**Validate a charter:** [schema/charter-0.1.3.schema.json](schema/charter-0.1.3.schema.json) (JSON Schema 2020-12; earlier versions keep their own schema files). A draft may leave MUST fields empty; any other state must fill them. The example in SPEC.md is in [examples/](https://github.com/almma-ai/delegation-charter/tree/main/examples), with its agent configuration, its fingerprint and a signed assurance opinion from a fictional assurer.
 
 ## In one minute
 
@@ -33,16 +33,16 @@ Platforms conform at three levels: **Declared** (the terms are captured and show
 
 ## Governance
 
-The specification is being prepared for a neutral home. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
+Almma.AI maintains the specification only until it is contributed to a neutral foundation, once it has implementations and contributors beyond Almma. At that point the specification, its schemas and its name move under the foundation's governance. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
 
 ## Feedback
 
-Open an [issue](../../issues) to propose a change, or a [discussion](../../discussions) for questions and implementation reports.
+Open an [issue](https://github.com/almma-ai/delegation-charter/issues) to propose a change, or a [discussion](https://github.com/almma-ai/delegation-charter/discussions) for questions and implementation reports.
 
 ## License and credit
 
 The specification, schemas, examples and tools are licensed under the [Apache License 2.0](LICENSE), which includes a patent grant from every contributor. Use it, adapt it and build on it, including commercially. Please keep the [NOTICE](NOTICE) and credit:
 
-> Delegation Charter Specification, Lucas E. Wall, Almma.AI
+> Delegation Charter Specification, Lucas E. Wall, <https://delegationcharter.org>
 
 Versions 0.1 to 0.1.3 were first published under CC BY 4.0. Code in related repositories, such as reference plugins, is licensed under MIT.

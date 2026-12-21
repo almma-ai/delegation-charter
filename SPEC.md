@@ -311,4 +311,4 @@ The specification draws on the editor's working papers on AI delegation, all ava
 
 ## License
 
-This specification, its schemas, examples and tools are licensed under the [Apache License, Version 2.0](LICENSE). You may use, adapt and redistribute them for any purpose, including commercially. Each contributor grants a license to any of their patents that the contribution necessarily infringes. Keep the [NOTICE](NOTICE) file, which credits "Delegation Charter Specification, Lucas E. Wall, Almma.AI", when you redistribute. Versions 0.1 to 0.1.3 were first published under CC BY 4.0 and remain available under it.
+This specification, its schemas, examples and tools are licensed under the [Apache License, Version 2.0](LICENSE). You may use, adapt and redistribute them for any purpose, including commercially. Each contributor grants a license to any of their patents that the contribution necessarily infringes. Keep the [NOTICE](NOTICE) file, which credits "Delegation Charter Specification, Lucas E. Wall" with a link to <https://delegationcharter.org>, when you redistribute. Versions 0.1 to 0.1.3 were first published under CC BY 4.0 and remain available under it.
