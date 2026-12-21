@@ -33,7 +33,7 @@ Platforms conform at three levels: **Declared** (the terms are captured and show
 
 ## Governance
 
-The specification is being prepared for a neutral home. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
+Almma.AI maintains the specification only until it is contributed to a neutral foundation, once it has implementations and contributors beyond Almma. At that point the specification, its schemas and its name move under the foundation's governance. See [GOVERNANCE.md](GOVERNANCE.md) for how it is run until then.
 
 ## Feedback
 
