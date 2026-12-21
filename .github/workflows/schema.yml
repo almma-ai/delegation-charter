@@ -1,9 +1,9 @@
 name: schema
 on:
   push:
-    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md"]
+    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md", ".github/workflows/**"]
   pull_request:
-    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md"]
+    paths: ["schema/**", "examples/**", "tools/**", "SPEC.md", ".github/workflows/**"]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install "jsonschema[format]>=4.21" "cryptography>=42"
+      - run: pip install "jsonschema[format]>=4.21" "cryptography>=42" "pyyaml>=6"
       - name: schemas are valid and every example passes the schema for its version
         run: |
           python - <<'EOF'
@@ -46,3 +46,10 @@ jobs:
           echo "computed $fp"; echo "in charter $want"; test "$fp" = "$want"
       - name: example assurance opinion verifies against its charter
         run: python tools/verify_assurance.py examples/estimate-intake.assurance.json examples/estimate-intake.charter.json
+      - name: example DELEGATION.md points to a valid charter
+        run: python tools/find_charter.py examples --agent librechat:agent_estimate_intake
+      - name: a tampered charter is not presented as covering the agent
+        run: |
+          tmp=$(mktemp -d); cp examples/DELEGATION.md examples/estimate-intake.charter.json "$tmp"; git init -q "$tmp"
+          sed -i 's/Estimate intake/Estimate intake (edited)/' "$tmp/estimate-intake.charter.json"
+          if python tools/find_charter.py "$tmp"; then echo "tampered charter passed"; exit 1; fi
