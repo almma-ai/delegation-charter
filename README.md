@@ -43,6 +43,6 @@ Open an [issue](https://github.com/almma-ai/delegation-charter/issues) to propos
 
 The specification is licensed under [CC BY 4.0](LICENSE). Use it, adapt it and build on it, including commercially. Please credit:
 
-> Delegation Charter Specification, Lucas E. Wall, Almma.AI
+> Delegation Charter Specification, Lucas E. Wall, <https://delegationcharter.org>
 
 Code in related repositories, such as reference plugins, is licensed under MIT.
