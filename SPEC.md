@@ -1,4 +1,4 @@
-# Delegation Charter Specification v0.1.3
+# Delegation Charter Specification v0.1.4
 
 ## Status and purpose
 
@@ -6,8 +6,8 @@ A Delegation Charter is the minimum set of terms an organization writes down bef
 
 | Item | Value |
 | --- | --- |
-| Version | 0.1.3, draft for comment |
-| Date | 2026-11-30 |
+| Version | 0.1.4, draft for comment |
+| Date | 2026-12-22 |
 | Editor | Lucas E. Wall, Almma.AI |
 | License | Apache License 2.0: anyone may implement, adapt or redistribute it, including commercially. Includes a patent grant from every contributor. |
 | Website | [delegationcharter.org](https://delegationcharter.org) |
@@ -222,7 +222,7 @@ The record describes what the agent did. It does not need to contain the convers
 
 ## Machine-readable form
 
-A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The example below is a phone agent that captures moving estimates for a small moving company.
+A charter SHOULD be stored as JSON so platforms can exchange and enforce it. The charter format has not changed since version 0.1.3, so a charter written under version 0.1.4 still carries `"spec": "delegation-charter/0.1.3"` and validates against that schema. The example below is a phone agent that captures moving estimates for a small moving company.
 
 ```json
 {
@@ -281,7 +281,7 @@ The repository holds the JSON Schemas and worked examples: [the charter schema](
 
 ## Discovery: DELEGATION.md
 
-*Proposed for v0.1.4, open for comment. This is an optional feature: it changes nothing in the charter JSON, and a charter that is never listed in a DELEGATION.md stays conforming.*
+*Added in v0.1.4. This is an optional feature: it changes nothing in the charter JSON, and a charter that is never listed in a DELEGATION.md stays conforming.*
 
 Software that runs or inspects an agent needs to find its charter without asking anyone and without depending on one registry. A DELEGATION.md file does that, the way coding agents find AGENTS.md: it sits beside the agent's configuration and points to the charter.
 
@@ -360,7 +360,7 @@ Where a platform cannot enforce a pillar, a conforming report MUST say so rather
 
 A charter does not make a model reliable. It bounds what the agent may touch, makes departures from its terms detectable, and attributes every delegation to a person who answers for it. Reliability is a property of the whole system: the model, the platform, the charter and the people named in it.
 
-This is version 0.1.3. Minor versions add optional fields; major versions may change required ones. Proposed for 0.1.4: [Discovery: DELEGATION.md](#discovery-delegationmd), a file beside the agent's configuration that points to its charter, so software can find a charter without depending on a registry. Version 0.1.3 asks registries to issue IDs unique across organizations, and adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
+This is version 0.1.4. Minor versions add optional fields; major versions may change required ones. Version 0.1.4 adds the optional [DELEGATION.md](#discovery-delegationmd), a file beside the agent's configuration that points to its charter, so software can find a charter without depending on a registry. It leaves the charter format unchanged, and it is the first version published under the Apache License 2.0. Version 0.1.3 asks registries to issue IDs unique across organizations, and adds the optional binding, an agent fingerprint that shows whether an agent still matches the configuration its charter was approved for, and assurance opinions, signed statements by independent assurers kept apart from the charter. Version 0.1.2 defines write as not irreversible, adds an optional reversal owner and window for each write tool, and adds trigger 5 for an action found wrong after it ran, prompted by feedback from @renezander030 in [LibreChat discussion #16575](https://github.com/LibreChat-AI/LibreChat/discussions/16575). Version 0.1.1 added the Enforced and Instructed tags, Self-declared activation, owner testing of drafts, and defaults for pillars 6 and 8. Comments, proposed changes and implementation reports are welcome as issues or discussions in this repository.
 
 ## References
 
