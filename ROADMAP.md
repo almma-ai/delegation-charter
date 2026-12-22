@@ -4,7 +4,7 @@ This roadmap covers the next 6 to 12 months. It is a plan, not a promise; change
 
 ## Now: v0.1.4 (draft for comment)
 
-- **Discovery: DELEGATION.md.** A file beside the agent's configuration that points to its charter, with a schema and a reference reader ([proposal](SPEC.md#discovery-delegationmd)).
+- **Discovery: DELEGATION.md.** A file beside the agent's configuration that points to its charter, with a schema and a reference reader ([section](SPEC.md#discovery-delegationmd)).
 - **Repository readiness for a neutral home:** contribution process, maintainers list, security policy and tagged releases.
 
 ## Next: v0.2

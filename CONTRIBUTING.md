@@ -13,7 +13,7 @@ Anyone may propose a change to the Delegation Charter Specification: implementer
 [GOVERNANCE.md](GOVERNANCE.md) sets the rules. In short:
 
 - A change that adds or alters a MUST stays open for comment for at least 14 days before it is merged. A MUST inside a new optional feature is exempt, because it binds only those who choose the feature.
-- Every published version keeps its own JSON Schema, so a stored charter never stops validating.
+- Every version that changes the charter format has its own JSON Schema, and published schemas are kept, so a stored charter never stops validating.
 - No change may privilege one implementation, registry, platform or vendor.
 
 ## Pull requests
